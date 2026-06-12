@@ -98,6 +98,30 @@ Create a `.env` file in the backend root with the following keys:
 | `GROK_API_KEY` | Groq API key (fallback AI provider) | `gsk_...` |
 | `CORS_ORIGINS` | Allowed frontend origin | `http://localhost:5173` |
 
+### `.env` File Template
+Copy the following template and save it as `.env` in the backend root directory:
+
+```properties
+PORT=5000
+CORS_ORIGINS=http://localhost:5173
+
+# Database (MongoDB Atlas)
+MONGO_USERNAME=your_mongodb_username
+MONGO_PASSWORD=your_mongodb_password
+
+# SQL Server Database (Optional/Legacy Config)
+DB_URL=jdbc:sqlserver://localhost;databaseName=travelwise;encrypt=false;trustServerCertificate=true
+DB_USERNAME=sa
+DB_PASSWORD=your_sql_password
+
+# Security (JWT)
+JWT_SECRET=supersecretkey-must-be-at-least-32-chars-long!!
+
+# AI API Keys
+GEMINI_API_KEY=your_gemini_api_key
+GROK_API_KEY=your_groq_api_key
+```
+
 Spring Boot loads these via `spring.config.import=optional:file:.env[.properties]` in `application.properties`.
 
 ## API endpoints
