@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.145 0.02 265);
+  --card: oklch(1 0.0 0);
+  --card-foreground: oklch(0.145 0.02 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.02 265);
+  --primary: oklch(0.55 0.22 265);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0.01 265);
+  --secondary-foreground: oklch(0.25 0.02 265);
+  --muted: oklch(0.96 0.005 265);
+  --muted-foreground: oklch(0.55 0.02 265);
+  --accent: oklch(0.72 0.17 175);
+  --accent-foreground: oklch(0.18 0.04 175);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.008 265);
+  --input: oklch(0.91 0.008 265);
+  --ring: oklch(0.55 0.22 265);
+  --chart-1: oklch(0.55 0.22 265);
+  --chart-2: oklch(0.72 0.17 175);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0.02 265);
+  --sidebar-primary: oklch(0.55 0.22 265);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.96 0.01 265);
+  --sidebar-accent-foreground: oklch(0.25 0.02 265);
+  --sidebar-border: oklch(0.91 0.008 265);
+  --sidebar-ring: oklch(0.55 0.22 265);
+}
+
+.dark {
+  --background: oklch(0.13 0.02 265);
+  --foreground: oklch(0.96 0.005 265);
+  --card: oklch(0.18 0.025 265);
+  --card-foreground: oklch(0.96 0.005 265);
+  --popover: oklch(0.18 0.025 265);
+  --popover-foreground: oklch(0.96 0.005 265);
+  --primary: oklch(0.65 0.22 265);
+  --primary-foreground: oklch(0.13 0.02 265);
+  --secondary: oklch(0.22 0.03 265);
+  --secondary-foreground: oklch(0.96 0.005 265);
+  --muted: oklch(0.22 0.03 265);
+  --muted-foreground: oklch(0.65 0.015 265);
+  --accent: oklch(0.72 0.17 175);
+  --accent-foreground: oklch(0.13 0.02 265);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.28 0.03 265);
+  --input: oklch(0.22 0.03 265);
+  --ring: oklch(0.65 0.22 265);
+  --chart-1: oklch(0.65 0.22 265);
+  --chart-2: oklch(0.72 0.17 175);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.18 0.025 265);
+  --sidebar-foreground: oklch(0.96 0.005 265);
+  --sidebar-primary: oklch(0.65 0.22 265);
+  --sidebar-primary-foreground: oklch(0.96 0.005 265);
+  --sidebar-accent: oklch(0.22 0.03 265);
+  --sidebar-accent-foreground: oklch(0.96 0.005 265);
+  --sidebar-border: oklch(0.28 0.03 265);
+  --sidebar-ring: oklch(0.65 0.22 265);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.7 0.02 265);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.03 265);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.22 265);
+}
+
+/* ── Print / Save as PDF ──
+   Uses the browser's native print engine (supports oklch natively).
+   Hide UI chrome and format the itinerary for paper.                */
+
+.no-print {
+  /* marker class – only relevant inside @media print */
+}
+
+@media print {
+  /* ─── Hide UI chrome ─── */
+  nav,
+  header,
+  footer,
+  .no-print,
+  button,
+  a[href*="google.com/maps"] {
+    display: none !important;
+  }
+
+  /* ─── Force light mode on everything ─── */
+  html,
+  body,
+  div,
+  section,
+  main,
+  article {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Kill ALL gradient backgrounds across the page */
+  [class*="bg-gradient"],
+  [class*="from-"],
+  [class*="via-"],
+  [class*="to-"],
+  [class*="dark:from-"],
+  [class*="dark:via-"],
+  [class*="dark:to-"] {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  /* Force all dark-mode backgrounds to white */
+  [class*="bg-gray-800"],
+  [class*="bg-gray-700"],
+  [class*="bg-gray-900"],
+  [class*="dark:bg-"] {
+    background-color: #ffffff !important;
+  }
+
+  /* Keep white-bg elements truly white */
+  [class*="bg-white"] {
+    background-color: #ffffff !important;
+  }
+
+  /* ─── Typography: force all text dark ─── */
+  * {
+    color: #111827 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Accent text colors (override the * rule above selectively) */
+  [class*="text-indigo-600"],
+  [class*="text-indigo-500"],
+  [class*="text-indigo-400"] {
+    color: #4f46e5 !important;
+  }
+
+  [class*="text-teal"] {
+    color: #0d9488 !important;
+  }
+
+  [class*="text-amber"] {
+    color: #d97706 !important;
+  }
+
+  [class*="text-gray-500"],
+  [class*="text-gray-400"] {
+    color: #6b7280 !important;
+  }
+
+  /* White text on image overlays must stay white */
+  .absolute h3,
+  h3.absolute,
+  [class*="bg-gradient-to-t"] + h3,
+  .relative h3 {
+    color: #ffffff !important;
+  }
+
+  /* Rating badge colors */
+  [class*="bg-yellow"] {
+    background-color: #fbbf24 !important;
+    color: #78350f !important;
+  }
+
+  /* Tag/badge backgrounds – keep them light & visible */
+  [class*="bg-indigo-50"],
+  [class*="bg-indigo-500/10"] {
+    background-color: #eef2ff !important;
+  }
+
+  [class*="bg-teal-50"],
+  [class*="bg-teal-500/10"] {
+    background-color: #f0fdfa !important;
+  }
+
+  [class*="bg-amber-50"],
+  [class*="bg-amber-500/10"] {
+    background-color: #fffbeb !important;
+  }
+
+  [class*="bg-gray-50"] {
+    background-color: #f9fafb !important;
+  }
+
+  [class*="bg-gray-100"] {
+    background-color: #f3f4f6 !important;
+  }
+
+  /* ─── Layout ─── */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 15mm 12mm;
+  }
+
+  /* Remove min-height so pages flow naturally */
+  [class*="min-h-screen"] {
+    min-height: auto !important;
+  }
+
+  /* Prevent cards from breaking across pages */
+  .space-y-10 > * {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Images */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  /* Borders */
+  [class*="border-gray"] {
+    border-color: #e5e7eb !important;
+  }
+
+  /* Image overlay gradients SHOULD print for readability */
+  .relative > [class*="bg-gradient-to-t"][class*="from-black"] {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.5), transparent) !important;
+  }
+}
